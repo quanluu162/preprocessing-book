@@ -1,0 +1,6 @@
+format: jb-book
+root: index
+parts:
+  - caption: "Phần (a): dữ liệu bảng — Adult"
+    chapters:
+      - file: 01_EDA_tabular

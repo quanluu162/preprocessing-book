@@ -1,0 +1,23 @@
+title: "Tiền xử lý dữ liệu — 24127223"
+author: "24127223"
+copyright: "2026"
+only_build_toc_files: true
+
+# Notebook được chạy sẵn trên máy trước khi commit (kết quả lưu trong .ipynb),
+# nên lúc build không chạy lại. Cách chạy lại toàn bộ: xem README.
+execute:
+  execute_notebooks: "off"
+
+html:
+  use_repository_button: true
+  home_page_in_navbar: false
+
+repository:
+  url: https://github.com/quanluu162/preprocessing-book
+  path_to_book: book
+  branch: main
+
+parse:
+  myst_enable_extensions:
+    - dollarmath
+    - amsmath
