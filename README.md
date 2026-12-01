@@ -1,6 +1,6 @@
 # Tiền xử lý dữ liệu — Đồ án cá nhân CSC14004
 
-- **Sinh viên:** [HỌ TÊN] — MSSV **24127223**
+- **Sinh viên:** Lưu Minh Quân — MSSV **24127223**
 - **Book đã xuất bản:** https://quanluu162.github.io/preprocessing-book/
 - **Đề bài:** https://hcmus-cs-ta.github.io/lab-book/data-mining/projects/preprocessing/
 

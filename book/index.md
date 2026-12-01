@@ -1,7 +1,7 @@
 # Tiền xử lý dữ liệu
 
 Đồ án cá nhân môn Khai thác dữ liệu (CSC14004), Trường ĐH Khoa học Tự nhiên, ĐHQG-HCM.
-MSSV: 24127223.
+Sinh viên: Lưu Minh Quân — MSSV 24127223.
 
 Cuốn book này đi qua hai loại dữ liệu theo đề bài:
 
