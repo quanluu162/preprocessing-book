@@ -4,3 +4,4 @@ parts:
   - caption: "Phần (a): dữ liệu bảng — Adult"
     chapters:
       - file: 01_EDA_tabular
+      - file: 02_preprocessing_tabular
