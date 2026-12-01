@@ -12,7 +12,11 @@
 | (b) Văn bản | IMDB 50K Movie Reviews | [Hugging Face `stanfordnlp/imdb`](https://huggingface.co/datasets/stanfordnlp/imdb) | 25.000 bài train + 25.000 bài test, nhãn khen/chê 50/50 |
 
 Dữ liệu thô không nằm trong repo. Notebook gọi `book/data_utils.py`, file này tự tải dữ
-liệu về `data/raw/`. Mỗi file được ghim theo commit trên Hugging Face và kiểm SHA-256.
+liệu về `data/raw/`. Mỗi bộ dữ liệu được ghim theo commit trên Hugging Face. Adult được
+kiểm SHA-256. IMDB được tải bằng thư viện `datasets` của Hugging Face và được kiểm số dòng.
+
+Đề bài chỉ cho dùng các thư viện có trong danh sách của đề. Vì vậy `requirements.txt`
+không ghi `pyarrow`: thư viện này chỉ được `datasets` tự cài kèm để đọc file parquet.
 
 ## Cài đặt và build
 

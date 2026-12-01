@@ -1,8 +1,11 @@
-"""Tải dữ liệu từ Hugging Face và kiểm tra SHA-256.
+"""Tải dữ liệu từ Hugging Face.
 
 Các notebook trong book/ import file này. Dữ liệu thô được lưu vào data/raw/
-(đã bỏ khỏi git). Mỗi file được ghim theo commit của repo trên Hugging Face
-và kiểm SHA-256, để lần chạy nào cũng dùng đúng một bản dữ liệu.
+(đã bỏ khỏi git). Mỗi bộ dữ liệu được ghim theo commit của repo trên Hugging Face,
+để lần chạy nào cũng dùng đúng một bản dữ liệu.
+
+- Adult: một file CSV, tải thẳng bằng urllib và kiểm SHA-256.
+- IMDB: tải bằng thư viện `datasets` của Hugging Face (thư viện được đề bài cho phép).
 """
 
 from __future__ import annotations
@@ -26,19 +29,12 @@ DATASETS = {
         "fbeef6ec0e6fd88a5028b94683144000a6b380d5/adult.csv",
         "250e154ed75714ae57a564926d66c6319cd6aac1bcd32774cc76841a88d74e53",
     ),
-    "imdb_train": (
-        "imdb/train.parquet",
-        f"{_HF}/stanfordnlp/imdb/resolve/e6281661ce1c48d982bc483cf8a173c1bbeb5d31/"
-        "plain_text/train-00000-of-00001.parquet",
-        "db47d16b5c297cc0dd625e519c81319c24c9149e70e8496de5475f6fa928342c",
-    ),
-    "imdb_test": (
-        "imdb/test.parquet",
-        f"{_HF}/stanfordnlp/imdb/resolve/e6281661ce1c48d982bc483cf8a173c1bbeb5d31/"
-        "plain_text/test-00000-of-00001.parquet",
-        "b52e26e2f872d282ffac460bf9770b25ac6f102cda0e6ca7158df98c94e8b3da",
-    ),
 }
+
+# IMDB: tên repo và commit trên Hugging Face, cùng số dòng mong đợi của mỗi phần
+IMDB_REPO = "stanfordnlp/imdb"
+IMDB_REVISION = "e6281661ce1c48d982bc483cf8a173c1bbeb5d31"
+IMDB_ROWS = {"train": 25_000, "test": 25_000}
 
 
 ADULT_NUMERIC = ["age", "fnlwgt", "education_num", "capital_gain", "capital_loss", "hours_per_week"]
@@ -60,6 +56,31 @@ def load_adult():
     df = pd.read_csv(fetch("adult"), na_values="?")
     df.columns = [c.replace(".", "_") for c in df.columns]
     return df
+
+
+def load_imdb():
+    """Đọc tập IMDB, trả về hai DataFrame (train, test), mỗi cái có cột `text` và `label`.
+
+    - `label`: 0 là chê, 1 là khen.
+    - Lần đầu chạy sẽ tải về data/raw/imdb/; các lần sau đọc lại từ đó.
+    - Báo lỗi nếu số dòng khác 25.000, để không vô tình phân tích sai bản dữ liệu.
+    """
+    from datasets import load_dataset
+
+    # Chỉ lấy train và test; bỏ phần "unsupervised" (50.000 bài không nhãn) vì không dùng
+    ds = load_dataset(
+        IMDB_REPO,
+        revision=IMDB_REVISION,
+        data_files={s: f"plain_text/{s}-00000-of-00001.parquet" for s in IMDB_ROWS},
+        cache_dir=str(RAW_DIR / "imdb"),
+    )
+    out = []
+    for split, n in IMDB_ROWS.items():
+        df = ds[split].to_pandas()
+        if len(df) != n:
+            raise ValueError(f"IMDB {split} có {len(df)} dòng, khác {n} dòng mong đợi.")
+        out.append(df)
+    return out[0], out[1]
 
 
 def _sha256(path: Path) -> str:
