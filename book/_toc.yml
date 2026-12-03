@@ -5,3 +5,6 @@ parts:
     chapters:
       - file: 01_EDA_tabular
       - file: 02_preprocessing_tabular
+  - caption: "Phần (b): dữ liệu văn bản — IMDB"
+    chapters:
+      - file: 06_text_preprocessing
