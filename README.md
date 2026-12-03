@@ -18,6 +18,12 @@ kiểm SHA-256. IMDB được tải bằng thư viện `datasets` của Hugging 
 Đề bài chỉ cho dùng các thư viện có trong danh sách của đề. Vì vậy `requirements.txt`
 không ghi `pyarrow`: thư viện này chỉ được `datasets` tự cài kèm để đọc file parquet.
 
+Mục 6.10 dùng mô hình học sẵn [`sentence-transformers/all-MiniLM-L6-v2`](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) qua thư viện
+`sentence-transformers` (chạy trên PyTorch): đề nêu đích danh mô hình này, và giảng viên đã
+xác nhận (03/12/2026) được dùng thư viện của Hugging Face. Mô hình (khoảng 90 MB) được
+`book/data_utils.py` tải về `data/raw/models/`, ghim theo commit trên Hugging Face.
+Word2Vec ở mục 6.9 thì tự cài bằng PyTorch, vì `gensim` không có trong danh sách.
+
 ## Cài đặt và build
 
 Cần Python 3.13.

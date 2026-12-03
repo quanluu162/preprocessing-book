@@ -110,3 +110,16 @@ def fetch(name: str) -> Path:
             "Xoá file này rồi chạy lại để tải bản đúng."
         )
     return path
+
+
+# Mô hình Sentence Transformer dùng ở mục 6.10, ghim đúng một commit trên Hugging Face
+ST_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
+ST_REVISION = "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+
+
+def load_sentence_model():
+    """Tải mô hình all-MiniLM-L6-v2 (khoảng 90 MB) vào data/raw/models/, chạy trên CPU."""
+    from sentence_transformers import SentenceTransformer
+
+    return SentenceTransformer(ST_MODEL, revision=ST_REVISION, device="cpu",
+                               cache_folder=str(RAW_DIR / "models"))
