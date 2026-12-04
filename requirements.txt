@@ -13,3 +13,9 @@ seaborn==0.13.2
 sentence-transformers==6.3.0
 statsmodels==0.15.0
 torch==2.15.0
+# Thư viện cài kèm (dependency), ghim để mục 6.10 cho cùng kết quả
+huggingface_hub==2.5.0
+pyarrow==26.0.1
+safetensors==0.8.0
+tokenizers==0.23.3
+transformers==5.25.1
