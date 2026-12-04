@@ -15,8 +15,11 @@ Dữ liệu thô không nằm trong repo. Notebook gọi `book/data_utils.py`, f
 liệu về `data/raw/`. Mỗi bộ dữ liệu được ghim theo commit trên Hugging Face. Adult được
 kiểm SHA-256. IMDB được tải bằng thư viện `datasets` của Hugging Face và được kiểm số dòng.
 
-Đề bài chỉ cho dùng các thư viện có trong danh sách của đề. Vì vậy `requirements.txt`
-không ghi `pyarrow`: thư viện này chỉ được `datasets` tự cài kèm để đọc file parquet.
+Đề bài chỉ cho dùng các thư viện có trong danh sách của đề. Giảng viên đã xác nhận
+(04/12/2026) các thư viện được cài kèm theo chúng (dependency) cũng được phép. Code chỉ
+import thư viện trong danh sách; `requirements.txt` ghim thêm vài thư viện cài kèm
+(`pyarrow` để `datasets` đọc file parquet; `transformers`, `tokenizers`,
+`huggingface_hub`, `safetensors` cho mô hình ở mục 6.10) để kết quả tái sản xuất được.
 
 Mục 6.10 dùng mô hình học sẵn [`sentence-transformers/all-MiniLM-L6-v2`](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) qua thư viện
 `sentence-transformers` (chạy trên PyTorch): đề nêu đích danh mô hình này, và giảng viên đã
@@ -58,11 +61,38 @@ book/
 ├── _config.yml, _toc.yml     cấu hình Jupyter Book
 ├── index.md                  trang mở đầu
 ├── data_utils.py             tải + kiểm tra dữ liệu, dùng chung cho các notebook
-└── 01_EDA_tabular.ipynb      Chương 1: EDA dữ liệu bảng
+├── 01_EDA_tabular.ipynb      Chương 1: EDA dữ liệu bảng (Adult)
+├── 02_preprocessing_tabular.ipynb
+│                             Chương 2: điền khuyết, chuẩn hoá, ngoại lai, mã hoá,
+│                             chọn đặc trưng (Adult)
+├── 06_text_preprocessing.ipynb
+│                             Chương 6: EDA văn bản, chuẩn hoá, tokenization, stop words,
+│                             stemming, vector hoá (IMDB)
+└── report.md                 Báo cáo: so sánh các kỹ thuật và thảo luận
 data/raw/                     dữ liệu tải về (bỏ qua trong git)
+requirements.txt              phiên bản cụ thể của mọi thư viện
 ```
 
 ## Tài nguyên ngoài
 
+Dữ liệu:
+
+- Becker, B., & Kohavi, R. (1996). *Adult.* UCI Machine Learning Repository.
+  https://doi.org/10.24432/C5XW20
+- Maas, A. L., Daly, R. E., Pham, P. T., Huang, D., Ng, A. Y., & Potts, C. (2011).
+  *Learning Word Vectors for Sentiment Analysis.* ACL 2011, 142–150. Nguồn của tập IMDB.
+
+Phương pháp:
+
 - Little, R. J. A. (1988). *A Test of Missing Completely at Random for Multivariate Data
   with Missing Values.* JASA 83(404), 1198–1202. Dùng để cài Little's MCAR test.
+- Porter, M. F. (1980). *An Algorithm for Suffix Stripping.* Program 14(3), 130–137.
+- Sennrich, R., Haddow, B., & Birch, A. (2016). *Neural Machine Translation of Rare Words
+  with Subword Units.* ACL 2016, 1715–1725. Dùng để cài BPE.
+- Mikolov, T., Sutskever, I., Chen, K., Corrado, G., & Dean, J. (2013). *Distributed
+  Representations of Words and Phrases and their Compositionality.* NeurIPS 2013. Dùng để
+  cài Word2Vec skip-gram với negative sampling.
+- Reimers, N., & Gurevych, I. (2019). *Sentence-BERT: Sentence Embeddings using Siamese
+  BERT-Networks.* EMNLP-IJCNLP 2019, 3982–3992.
+- Clauset, A., Shalizi, C. R., & Newman, M. E. J. (2009). *Power-Law Distributions in
+  Empirical Data.* SIAM Review 51(4), 661–703. Nhắc tới ở phần phê bình Zipf.
