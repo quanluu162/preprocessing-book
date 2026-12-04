@@ -8,3 +8,6 @@ parts:
   - caption: "Phần (b): dữ liệu văn bản — IMDB"
     chapters:
       - file: 06_text_preprocessing
+  - caption: "Báo cáo"
+    chapters:
+      - file: report
