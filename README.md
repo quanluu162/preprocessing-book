@@ -1,6 +1,9 @@
 # Tiền xử lý dữ liệu — Đồ án cá nhân CSC14004
 
-- **Sinh viên:** Lưu Minh Quân — MSSV **24127223**
+- **Trường:** Khoa Công nghệ Thông tin, Trường Đại học Khoa học Tự nhiên, Đại học Quốc gia Thành phố Hồ Chí Minh
+- **Môn:** Khai thác dữ liệu và ứng dụng (CSC14004)
+- **Họ tên sinh viên:** Lưu Minh Quân
+- **Mã số sinh viên:** 24127223
 - **Book đã xuất bản:** https://quanluu162.github.io/preprocessing-book/
 - **Đề bài:** https://hcmus-cs-ta.github.io/lab-book/data-mining/projects/preprocessing/
 
